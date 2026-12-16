@@ -75,7 +75,8 @@ The code never reads a key from a file in this folder. It uses the Anthropic SDK
 ```bash
 ant auth login                     # or set the variable in your terminal session only:
 # macOS/Linux:  export ANTHROPIC_API_KEY=...
-# Windows:      set ANTHROPIC_API_KEY=...
+# Windows PowerShell:  $env:ANTHROPIC_API_KEY = Read-Host "Paste key"
+# Windows cmd:         set ANTHROPIC_API_KEY=...
 ```
 
 Then:
