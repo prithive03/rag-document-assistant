@@ -57,3 +57,17 @@ def test_prompts_build():
     for build in PROMPTS.values():
         system, user = build("What?", chunks)
         assert "What?" in user and '<source id="1"' in user and system
+
+
+def test_ollama_mode_parses_response(monkeypatch):
+    import io
+    import json
+
+    import rag.llm as llm
+
+    monkeypatch.setattr(llm.config, "PROVIDER", "ollama")
+    payload = {"message": {"content": "79 characters [1]."}, "prompt_eval_count": 10, "eval_count": 5}
+    monkeypatch.setattr(llm.urllib.request, "urlopen",
+                        lambda req, timeout: io.BytesIO(json.dumps(payload).encode()))
+    res = llm.complete("ignored", "sys", "user")
+    assert res.text == "79 characters [1]." and res.model.startswith("ollama/")

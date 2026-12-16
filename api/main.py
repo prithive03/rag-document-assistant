@@ -60,7 +60,7 @@ def index() -> FileResponse:
 def health() -> dict:
     r = state.get("retriever")
     return {"ok": r is not None, "chunks": len(r.chunks) if r else 0,
-            "generator": config.GENERATOR_MODEL, "prompts": list(PROMPTS)}
+            "generator": config.OLLAMA_MODEL if config.PROVIDER == "ollama" else config.GENERATOR_MODEL, "prompts": list(PROMPTS)}
 
 
 @app.post("/ask", response_model=AskResponse)
@@ -76,6 +76,8 @@ def ask(req: AskRequest) -> AskResponse:
         raise HTTPException(429, "Rate limited by the Claude API; try again shortly.")
     except anthropic.APIError as e:
         raise HTTPException(502, f"Claude API error: {e.__class__.__name__}")
+    except RuntimeError as e:  # local model not reachable
+        raise HTTPException(503, str(e))
     return AskResponse(
         answer=a.answer, citations=a.citations, abstained=a.abstained, model=a.model, prompt=a.prompt,
         sources=[Source(n=i, id=c.id, title=c.title, section=c.section, text=c.text)

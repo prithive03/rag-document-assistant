@@ -87,6 +87,19 @@ python -m eval.answer_eval --limit 5
 uvicorn api.main:app --reload      # web page at http://localhost:8000
 ```
 
+### Free local mode (no API key)
+
+For a quick demo without any API account, answers can come from a small model running on your own machine through [Ollama](https://ollama.com). Answers are slower and less reliable than Claude's, so the evaluation results above are meant for the Claude setup.
+
+```bash
+ollama pull qwen2.5:3b
+# macOS/Linux:  export RAG_PROVIDER=ollama
+# PowerShell:   $env:RAG_PROVIDER = "ollama"
+python -m rag "What does the walrus operator allow?"
+```
+
+`RAG_OLLAMA_MODEL` picks a different local model.
+
 ### Using your own documents
 
 Put files in a folder and point `RAG_CORPUS_DIR` at it (relative to the repo root), then rebuild the index with `python -m rag --reindex`. To evaluate on them, write a `questions.jsonl` in the same format as `eval/questions.jsonl`.

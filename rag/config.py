@@ -8,6 +8,11 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 GENERATOR_MODEL = os.getenv("RAG_GENERATOR_MODEL", "claude-sonnet-5-5")
 JUDGE_MODEL = os.getenv("RAG_JUDGE_MODEL", "claude-opus-5-5")
 
+# "anthropic" (default) or "ollama" for a free local model (https://ollama.com)
+PROVIDER = os.getenv("RAG_PROVIDER", "anthropic")
+OLLAMA_MODEL = os.getenv("RAG_OLLAMA_MODEL", "qwen2.5:3b")
+OLLAMA_URL = os.getenv("RAG_OLLAMA_URL", "http://localhost:11434")
+
 CORPUS_DIR = ROOT / os.getenv("RAG_CORPUS_DIR", "data/corpus")
 INDEX_DIR = ROOT / os.getenv("RAG_INDEX_DIR", ".index")
 
