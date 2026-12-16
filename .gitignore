@@ -1,0 +1,10 @@
+.index/
+__pycache__/
+.venv/
+.pytest_cache/
+*.pyc
+# Safety net only. This project never reads keys from files; keep credentials out of this folder.
+.env
+.env.*
+*.key
+*.pem

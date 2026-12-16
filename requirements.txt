@@ -1,0 +1,9 @@
+anthropic>=2.21
+chromadb>=1.5,<2
+tokenizers<1          # chromadb's default ONNX embedder breaks with tokenizers 1.x
+rank-bm25>=0.2.2
+pypdf>=5
+fastapi>=0.115
+uvicorn>=0.30
+pydantic>=2
+pytest>=8
